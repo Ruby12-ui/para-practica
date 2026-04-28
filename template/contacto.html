@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contacto — Granadas Frescas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../static/css/output.css"/>
+  <link rel="stylesheet" href="../static/css/input.css"/>
+
+  <!-- SOLO AGREGADO -->
+  <style>
+    .form-tapa {
+      background: #c42d3f;
+      color: rgb(225, 234, 214);
+      padding: 15px;
+      text-align: center;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .form-contenido {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: all 0.5s ease;
+    }
+
+    .form-contenido.activo {
+      max-height: 800px;
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAV ═══ -->
+  <nav id="navbar">
+    <a class="nav-logo" href="index.html">
+      <img src="../static/image/logo.png" alt="Logo Granadas Frescas" style="width: 100px; height: auto; margin-right: 70px;">
+      <span>Granadas Frescas</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="productos.html">Productos</a></li>
+      <li><a href="beneficios.html">Beneficios</a></li>
+      <li><a href="nosotros.html">Nosotros</a></li>
+      <li><a href="galeria.html">Galería</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ═══ CONTACTO ═══ -->
+  <div class="page-wrap">
+    <section id="contacto">
+      <div class="contacto-inner">
+
+        <!-- Info -->
+        <div class="contacto-info reveal-left">
+          <span class="section-label">Contáctanos</span>
+          <h2>Estamos para Atenderte</h2>
+          <p class="sub">Con gusto respondemos tus consultas</p>
+          <div class="info-item">
+            <div class="lbl">Dirección</div>
+            <div class="val">Calle Frutal 123, Valle Verde</div>
+          </div>
+          <div class="info-item">
+            <div class="lbl">Teléfono</div>
+            <div class="val">+51 931127110</div>
+          </div>
+          <div class="info-item">
+            <div class="lbl">Correo</div>
+            <div class="val">valleverde@gmail.com</div>
+          </div>
+          <div class="info-item">
+            <div class="lbl">Horario de Atención</div>
+            <div class="val">
+              Lunes a Viernes 8:00 am – 6:00 pm<br/>
+              Sábados 8:00 am – 2:00 pm
+            </div>
+          </div>
+          <div class="contacto-img-wrap">
+            <img src="../static/image/granada_contacto.jpg" alt="Granadas frescas"/>
+          </div>
+        </div>
+
+        <!-- Formulario -->
+        <div class="form-card reveal-right">
+
+          <!-- TAPITA -->
+          <div class="form-tapa" id="abrirForm">
+            Haz clic y contactanos 
+          </div>
+
+          <!-- CONTENIDO -->
+          <div class="form-contenido" id="formContenido">
+
+            <h3>Envíanos un Mensaje</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" placeholder="Tu nombre"/>
+              </div>
+              <div class="form-group">
+                <label for="apellido">Apellido</label>
+                <input type="text" id="apellido" placeholder="Tu apellido"/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Correo Electrónico</label>
+              <input type="email" id="email" placeholder="tu@correo.com"/>
+            </div>
+            <div class="form-group">
+              <label for="mensaje">Mensaje</label>
+              <textarea id="mensaje" placeholder="Escribe tu mensaje aquí..."></textarea>
+            </div>
+            <button class="btn-primary btn-block" id="btnEnviar">Enviar Mensaje</button>
+            <div class="form-msg" id="formMsg"></div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <strong>Granadas Frescas</strong>
+    <p>Calle Frutal 123, Valle Verde · +51 931127110 · valleverde@gmail.com</p>
+    <p>© 2024 Granadas Frescas. Todos los derechos reservados. · <a href="index.html">↑ Inicio</a></p>
+  </footer>
+
+  <script src="../static/js/script.js"></script>
+
+  <!-- SOLO AGREGADO -->
+  <script>
+    const tapa = document.getElementById("abrirForm");
+    const form = document.getElementById("formContenido");
+
+    if (tapa && form) {
+      tapa.addEventListener("click", () => {
+        form.classList.toggle("activo");
+
+        if (form.classList.contains("activo")) {
+          tapa.innerText = " Cerrar formulario";
+        } else {
+          tapa.innerText = " Haz clic y contactanos ";
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
